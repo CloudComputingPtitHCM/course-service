@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: course-service
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 200MB
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+  datasource:
+    username: root
+    password: root
+    url: jdbc:mysql://mysql-course:3306/coursedb?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+
+server:
+  port: 8082
+
+# Feign logging configuration
+feign:
+  client:
+    config:
+      default:
+        loggerLevel: FULL
+        connectTimeout: 5000
+        readTimeout: 10000
+
+# Logging levels
+logging:
+  level:
+    com.onlinecourse.courseservice.feign: DEBUG
+    com.onlinecourse.courseservice.config.FeignConfig: DEBUG
+
+cloudinary:
+  cloud_name: df40lpss5
+  api_key: 423287891566818
+  api_secret: bveeThgQEwJjVZB7FL7eTP-R53Q
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://service-registry:8761/eureka/
+    register-with-eureka: true
+    fetch-registry: true
+  instance:
+    prefer-ip-address: false
+    hostname: course-service
+    instance-id: course-service
